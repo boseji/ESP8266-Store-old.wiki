@@ -121,7 +121,7 @@ The command contains two parts : first being the *Flag 1* to **Start Server** an
 
 ![Hercules Client](https://github.com/boseji/ESP8266-Store/raw/master/images/Client-Hercules.png)
 
-Configure the **IP address** and **Port** properly as stated in the earlier [*section 2.1.1*](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-based-Client-Server#211-esp-module-configuration-as-server).
+Configure the **IP address** and **Port** properly as stated in the earlier [*section 2.1.1*](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#211-esp-module-configuration-as-server).
 
 On pressing the **Connect** button it would make the Connection show the message
 
@@ -149,7 +149,7 @@ And one the *ESP module* Serial port side it would show
 
     1,CONNECT
 
-This means that two nodes are connected to the *ESP module* keeping in mind we also have a Windows machine connected to the *ESP module* from the previous [section 2.1.2](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-based-Client-Server#212-pc-side-configuration-using-hw-group-hercules-setup-utility).
+This means that two nodes are connected to the *ESP module* keeping in mind we also have a Windows machine connected to the *ESP module* from the previous [section 2.1.2](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#212-pc-side-configuration-using-hw-group-hercules-setup-utility).
 
 #### 2.1.4 Using Python as Client
 
@@ -175,7 +175,7 @@ And on the *ESP module* Serial port we get:
 
     2,CONNECT
 
-This means that three nodes are connected to the *ESP module* keeping in mind we also have a Windows machine & linux machine with NetCat connected to the *ESP module* from the previous [section 2.1.2](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-based-Client-Server#212-pc-side-configuration-using-hw-group-hercules-setup-utility) and [section 2.1.3](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-based-Client-Server#213-pc-side-configuration-using-netcat-on-linux) .
+This means that three nodes are connected to the *ESP module* keeping in mind we also have a Windows machine & linux machine with NetCat connected to the *ESP module* from the previous [section 2.1.2](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#212-pc-side-configuration-using-hw-group-hercules-setup-utility) and [section 2.1.3](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#213-pc-side-configuration-using-netcat-on-linux) .
 
 Its time now to send some data to the Clients one by one of course - **as broadcast is not possible in ESP Module**.
 
