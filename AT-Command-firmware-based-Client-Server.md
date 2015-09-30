@@ -12,13 +12,13 @@ In this section we would be using 3 different types of methods to interact with 
 
 ***
 
-##### Notes for HW-group **Hercules** SETUP utility
+##### 1.1 Notes for HW-group **Hercules** SETUP utility
 
 After copying the HW-group **Hercules** SETUP utility to direction on first run it would request for **Permissions to connect to Network** make sure to give permission to access both ***Public Networks*** and ***Private Networks*** (closed group). This would help it to be used for diagnostics.
 
 ***
 
-##### Notes for Python
+##### 1.2 Notes for Python
 
 While installation of Python on Windows one needs to **turn on the check-box** that specifies <u>*python directory needs to be added to PATH*</u> this would help in making **pip** to work right off the command line.
 
@@ -30,7 +30,7 @@ This would install the package *pyserial* from the internet.
 
 ***
 
-##### Notes for NetCat on Windows
+##### 1.3 Notes for NetCat on Windows
 
 Make sure the correct version of the *netcat* is installed as per the Windows version (64-bit or 32-bit). 
 
@@ -247,7 +247,7 @@ This concludes the demonstration of the different clients connecting to **ESP mo
 
 ***
 
-##### Note ESP Module Server Disconnect Problem
+##### 2.1.5 Note ESP Module Server Disconnect Problem
 
 One might notice that the Client side connections might get closed. You get to see the message on *ESP Module* serial port as `0,CLOSED`. This means the client has either stopped the connection or timed out.
 The default time out would be `180 seconds`. This can be changed using the command `AT+CIPSTO=<Time>` where `<Time>` is **TCP server timeout** in range **0~7200 seconds**.
