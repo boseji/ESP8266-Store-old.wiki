@@ -58,8 +58,8 @@ We prefer to use the *HW-group Hercules SETUP utility* on the Windows 7 target w
 
 Here is the configuration picture(both serial settings and right-clicked config):
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;![Hercules Configuration1](https://github.com/boseji/ESP8266-Store/raw/master/images/SerialConfig1-hercules.PNG)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;![Hercules Configuration](https://github.com/boseji/ESP8266-Store/raw/master/images/SerialConfig2-hercules.PNG)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;![Hercules Configuration1](https://github.com/boseji/ESP8266-Store/raw/master/images/SerialConfig1-hercules.PNG)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;![Hercules Configuration](https://github.com/boseji/ESP8266-Store/raw/master/images/SerialConfig2-hercules.PNG)
 
 
 Now **Open** the *Serial Port* with the above configuration.
