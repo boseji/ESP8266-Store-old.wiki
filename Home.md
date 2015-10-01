@@ -7,7 +7,7 @@ It might be useful for those working on projects involving ESP8266 modules.
 
   https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server
 
-  > This article describes how the ESP8266 module can be used to create a Client / Server using AT-Command Firmware. Further how to configure the PC side to be able to talk to the ESP8266 module. Additionally Python programming examples serve as the basis for application development both on PC or Mobile.
+  > This article describes how the ESP8266 module can be used to host a Client / Server on chip using *AT-Command Firmware*. Further, how to configure the PC side to be able to talk to the ESP8266 module. Additionally *Python* programming examples serve as the basis for application development both on PC or Mobile.
 
 
 ## Modules Covered
