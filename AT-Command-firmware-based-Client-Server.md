@@ -70,7 +70,7 @@ Now **Open** the *Serial Port* with the above configuration.
 
 ## 2.1 ESP8266 module as Server *(PC as Client)*
 
-In normal cases using a SoftAP on the *ESP8266 module* is better but we are going to **Join** the ESP into our wireless network and then perform this experiment.
+In normal cases using a SoftAP on the *ESP8266 module* is better but we are going to **Join** the *ESP8266 module* into our wireless network and then perform this experiment.
 
 #### 2.1.1 ESP8266 module configuration as Server
 
@@ -378,4 +378,45 @@ Recv 5 bytes
 
 SEND OK
 ```
-On the *Hercules Terminal* it shows `Great` in `Receive Window` which is 5 bytes we typed after the `>` prompt in *ESP8266 module*. Notice the change in the command `AT+CIPSEND=<Bytes>` this is due to the fact that we will have only one connection from *ESP8266 module* connecting outwards.
+On the *Hercules Terminal* it shows `Great` in `Receive Window` which is 5 bytes we typed after the `>` prompt in *ESP8266 module*. 
+
+Notice the change in the command `AT+CIPSEND=<Bytes>` this is due to the fact that we will have only one connection from *ESP8266 module* connecting outwards.
+
+In order to close the Connection use the command
+```shell
+AT+CIPCLOSE
+CLOSED
+
+OK
+```
+This would close the TCP connection with the *Hercules Terminal*, as we can initiate only one connection from *ESP8266 module* client.
+
+#### 2.2.7 Data Transaction from ESP8266 module to *NetCat* on Linux
+
+We know that *NetCat* terminal interface is only one way so we would send out the data from *ESP8266 Module*
+```shell
+AT+CIPSTART="TCP","192.168.1.11",222
+CONNECT
+
+OK
+AT+CIPSEND=5
+
+OK
+> 
+Recv 5 bytes
+
+SEND OK
+```
+First command Initiates the connection with Linux machine IP Address `192.168.1.11` at port `222`, where *NetCat* program was configured in [Section 2.2.4](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#224-pc-side-server-configuration-using-netcat-on-linux). 
+
+Next we send out 5 bytes to the *NetCat* Server from *ESP8266 module*. We receive `Great` on the *NetCat* Linux shell.
+
+Finally we also need to disconnect *NetCat* server and use the command
+```shell
+AT+CIPCLOSE
+CLOSED
+
+OK
+```
+This would cause the *NetCat* server terminal to exit.
+
