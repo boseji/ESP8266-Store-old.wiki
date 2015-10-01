@@ -420,3 +420,76 @@ OK
 ```
 This would cause the *NetCat* server terminal to exit.
 
+#### 2.2.8 Data Transaction from ESP8266 module to *Python*
+
+In python there is blocking call to make the connection we would need to call this and wait for the system to return back. This call is best made using threads but this can be done in a *Python terminal* also.
+```python
+    >>> consock,ipaddr = sock.accept()
+```
+This will make the connection active. Make sure to do this before initiating connection from the *ESP8266 Module* as the server needs to *accept the connection* before communication can work out.
+
+Now on the *ESP8266 Module* serial port we give the commands to start the connection:
+```shell
+AT+CIPSTART="TCP","192.168.1.10",333
+CONNECT
+
+OK
+```
+Here the port is `333` as configured earlier in [Section 2.2.5](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#225-pc-side-server-configuration-using-python).
+
+Now on the *Python Terminal* the `accept` command would return. Lets now look at the IP address that we have received. If we remember our last IP address for *ESP8266 Module* was `192.168.1.4` this should be in place:
+```python
+    >>> ipaddr
+    ('192.168.1.4',56258)
+```
+As expected the connection is from the *ESP8266 Module*, though I am not sure why the socket number is so different. 
+
+Another important point here is that the Socket object returned `consock` only can be used to communicate with the *ESP8266 Module*.
+
+Lets now try to send data from the *ESP8266 Module* (We would send `Great` again):
+```shell
+AT+CIPSEND=5
+
+OK
+> 
+Recv 5 bytes
+
+SEND OK
+```
+Well on the *Python* we do have any thing yet, ya we need to read the output:
+```python
+    >>> consock.recv(100)
+    'Great'
+```
+Here in this command we are reading out all data from the Socket `consock` with the maximum number of bytes being `100`. Now this is fixed limit hence one needs to execute this again and again to be able to receive a big message. Since we sent only *5 bytes* from the *ESP8266 Module* side its easy to receive.
+
+Next Lets send out data from *Python terminal* side.
+```python
+    >>> consock.send('Hi ESP8266')
+    10
+```
+This command sends out *10 bytes* of data to *ESP8266 Module*, here is what we receive:
+```shell
++IPD,10:Hi ESP8266
+```
+There are *10 bytes* received on the *ESP8266 Module* also.
+
+Now to close the Connection in *Python* we issue the `close` command. And important point here might be if one has multiple connections in context then checking the `fileno` of the socket helps to determine if its closed.
+```python
+    >>> consock.fileno()
+    385L
+    >>> consock.close()
+```
+On the *ESP8266 Module* side we get:
+```shell
+CLOSED
+```
+This means the connection from the server side is closed. In case we need to close the connection from the *ESP8266 Module* then we need to use the command `AT+CIPCLOSE` without the Connection ID. This would give freedom to the implementation on the *ESP8266 module* side to disconnect if needed.
+
+***
+
+***
+
+The procedures provided above have been tested with the *AT Command Firmware version 0.50.0* using a PC connected with USB-TTL-serial (FTDI cable).
+
+***
