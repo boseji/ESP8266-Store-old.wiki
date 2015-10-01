@@ -257,3 +257,69 @@ The default time out would be `180 seconds`. This can be changed using the comma
 ## 2.2 ESP8266 module as Client *(PC as Server)*
 
 Interestingly switching from client to Server is very easy. In fact this can be done at tandem given that all the TCP connections are closed. One easy way around is to reset the *ESP8266 module* using the `AT+RST` command.
+
+***
+
+##### 2.2.1 Notes on PC finding IP address
+
+Before we begin to make the PC as the server we would need to determine the IP address assigned to the PC. To do this there are several ways, but differ based on OS.
+
+In a Linux OS the easy way would be to enter the following command in shell: 
+
+    ifconfig -a | more
+
+This command would list all the available network adapters. Typically the Ethernet port is denoted by *device* `eth0` and the WiFi adapter as `wlan0`. Search for these in the output with up and down keys. Under the correct device look for `inet addr:192.168.1.10` this indicates the address assigned to the particular network adapter.
+
+In Windows OS open a command prompt and type the command:
+
+    ipconfig /all
+
+The network adapters are generally indicated as `Wireless LAN adapter Wireless Network Connection:` or `Ethernet adapter Local Area Connection:`. These are the common types but depending on your configuration the name might differ, however in most cases its the same. 
+
+Look for `IPv4 Address. . . . . . . . . . . : 192.168.1.10` this gives the IP address for the given network adapter in the PC.
+
+***
+
+#### 2.2.2 ESP8266 Module Configuration as Client
+
+There are two ways to proceed on this. 
+
+* First would be if the *ESP8266 module* is already configured as Server as in the previous sections then it would easy. Just shut down the Server function of *ESP8266 module*:
+  ```shell
+AT+CIPSERVER=0
+  ```
+
+* Second would be restart from the beginning:
+  ```shell
+AT+RST
+...
+....
+ready
+WIFI CONNECTED
+WIFI GOT IP
+  ```
+  One might wonder why we got the `WIFI CONNECTED` and `WIFI GOT IP` message after the reset. Actually if you have previously configured the ESP8266 module using the `AT+CWJAP` command then that configuration would remain. And, hence after reset the module automatically connects back to the wireless network.
+  Its always better to configure the WiFi network again just in case some problem occurs.
+  ```shell
+    AT+CWMODE=1
+    
+    OK
+    AT+CWJAP="SSID","password"
+    WIFI CONNECTED
+    WIFI GOT IP
+  ```
+
+Now we are ready to go to the next step which is important for ESP8266 module to be client.
+```shell
+AT+CIPMUX=0
+```
+This makes sure that we do not have `Multiple connection` feature disabled.
+Lets now look at the PC Side configuration.
+
+#### 2.2.3 PC side Server using *HW-group Hercules SETUP utility*
+
+We will setup port `123` for fun to be our server port number on the PC side.
+
+![Hercules Server Config](https://github.com/boseji/ESP8266-Store/raw/master/images/Server-Hercules.png)
+
+Click on the `Listen` button to begin the server on the PC. Also make sure as per the [Note 1.1](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#11-notes-for-hw-group-hercules-setup-utility) the ports are opened in Firewall under Windows.
