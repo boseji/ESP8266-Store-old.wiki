@@ -276,7 +276,7 @@ In Windows OS open a command prompt and type the command:
 
 The network adapters are generally indicated as `Wireless LAN adapter Wireless Network Connection:` or `Ethernet adapter Local Area Connection:`. These are the common types but depending on your configuration the name might differ, however in most cases its the same. 
 
-Look for `IPv4 Address. . . . . . . . . . . : 192.168.1.10` this gives the IP address for the given network adapter in the PC.
+Look for `IPv4 Address. . . . . . . . . . . : 192.168.1.11` this gives the IP address for the given network adapter in the PC.
 
 ***
 
@@ -316,10 +316,66 @@ AT+CIPMUX=0
 This makes sure that we do not have `Multiple connection` feature disabled.
 Lets now look at the PC Side configuration.
 
-#### 2.2.3 PC side Server using *HW-group Hercules SETUP utility*
+#### 2.2.3 PC side Server Configuration using *HW-group Hercules SETUP utility*
 
 We will setup port `123` for fun to be our server port number on the PC side.
 
 ![Hercules Server Config](https://github.com/boseji/ESP8266-Store/raw/master/images/Server-Hercules.png)
 
 Click on the `Listen` button to begin the server on the PC. Also make sure as per the [Note 1.1](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#11-notes-for-hw-group-hercules-setup-utility) the ports are opened in Firewall under Windows.
+
+#### 2.2.4 PC side Server Configuration using *NetCat* on Linux
+
+We would like to open a separate port `222` for the Linux PC:
+```shell
+nc -l -p 222
+```
+This would open a command line port listing for connections.
+
+#### 2.2.5 PC side Server Configuration using *Python*
+
+We would open another port `333` using the *Python* package *socket*:
+```python
+    >>> import socket
+    >>> sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    >>> sock.bind(('',333))
+    >>> sock.listen(10)
+```
+These commands would first create the Socket `sock`. Then bind `('',333)` the port `333` on the PC local host with the Socket object. Next command begins to listen with capacity to have connection request from `10` clients. In order to begin the connection we would need the `accept` command to actually connect to the ESP8266 module.
+
+#### 2.2.6 Data Transaction from ESP8266 module to *HW-group Hercules SETUP utility*
+
+We will use the [earlier obtained](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#221-notes-on-pc-finding-ip-address) IP address of PC to establish connection:
+```shell
+AT+CIPSTART="TCP","192.168.1.10",123
+CONNECT
+
+OK
+```
+This command would establish a **TCP** connection to the PC with IP address `192.168.1.10` and port `123` which we know is the *HW-group Hercules SETUP utility* we configured in [section 2.2.3](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#223-pc-side-server-configuration-using-hw-group-hercules-setup-utility).
+
+On the *HW-group Hercules SETUP utility* window the first update in the `Client Info Window` showing:
+
+    10:15:03 192.168.1.4 Client Connected
+
+This means that the **ESP8266 module** has connected to the **Hercules Terminal**. :sparkles: 
+
+Now lets try to send some data from the *Hercules Terminal*. To do so we need to write in `Transmit Prompt` and Press `Send` button. We are sending some short message `ESP8266 is awesome`, lets see on the *ESP8266 module* serial port it should show:
+
+    +IPD,18:ESP8266 is awesome
+
+This means we are able to receive the data from the Server *Hercules Terminal*. In this message `+IPD,18` has the length `18` for the string received `ESP8266 is awesome`. This can be useful for parsing data. Also an *important thing* the length is not `null-terminated` so its the **exact length on the string after `:` character**. Make sure to take care of this while implementing the parser for data.
+
+Lets now send some data from *ESP8266 module* to the *Hercules Terminal*.
+
+Here are the commands:
+```shell
+AT+CIPSEND=5
+
+OK
+> 
+Recv 5 bytes
+
+SEND OK
+```
+On the *Hercules Terminal* it shows `Great` in `Receive Window` which is 5 bytes we typed after the `>` prompt in *ESP8266 module*. Notice the change in the command `AT+CIPSEND=<Bytes>` this is due to the fact that we will have only one connection from *ESP8266 module* connecting outwards.
