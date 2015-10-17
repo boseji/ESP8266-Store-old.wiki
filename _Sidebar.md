@@ -1,6 +1,15 @@
-* [**Home**](https://github.com/boseji/ESP8266-Store/wiki)
-* ROM Bootloader Based programming
-* [AT-Command Client Server Examples](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server)
-  * [Serial Config](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#20-lets-begin---serial-config)
-  * [ESP Module as Server and PC as Client](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#21-esp8266-module-as-server-pc-as-client)
-  * [ESP Module as Client and PC as Server](https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#222-esp8266-module-configuration-as-client)
+* [**Home**][1]
+* Firmware Loading
+* [Firmware Details and Download][3]
+* [AT-Command Client Server Examples][4]
+  * [Serial Config][5]
+  * [ESP Module as Server and PC as Client][6]
+  * [ESP Module as Client and PC as Server][7]
+
+  [1]: <https://github.com/boseji/ESP8266-Store/wiki>
+  [2]: <https://github.com/boseji/ESP8266-Store/wiki>
+  [3]: <https://github.com/boseji/ESP8266-Store/tree/master/firmware#firmware>
+  [4]: <https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server>
+  [5]: <https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#20-lets-begin---serial-config>
+  [6]: <https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#21-esp8266-module-as-server-pc-as-client>
+  [7]: <https://github.com/boseji/ESP8266-Store/wiki/AT-Command-firmware-based-Client-Server#222-esp8266-module-configuration-as-client>
