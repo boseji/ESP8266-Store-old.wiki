@@ -5,7 +5,7 @@
   * [Serial Config][5]
   * [ESP Module as Server and PC as Client][6]
   * [ESP Module as Client and PC as Server][7]
-* [STM8S Development Details][9]
+* [STM8S Development Details][8]
 
   [1]: <https://github.com/boseji/ESP8266-Store/wiki>
   [2]: <https://github.com/boseji/ESP8266-Store/wiki>
