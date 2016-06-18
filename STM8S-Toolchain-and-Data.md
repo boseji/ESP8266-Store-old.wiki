@@ -53,13 +53,15 @@ STM8S has some great support from standard libraries point of view. And most cod
 
 ## Compiler Tool-chain
 
-As mentioned earlier the programming for STM8S can be done via C. There is a C compiler available from [**Cosmic**][17]. This compiler is ***gratis*** which is enough for most applications and ICs. 
+As mentioned earlier the programming for STM8S can be done via C. There is a C compiler available from [**Cosmic**][17]. 
+
+This compiler is ***FREE*** which is great for most applications and ICs in STM8 family. 
 
 One needs to [*signup* at **Cosmic** website][18] to get the download link.
 
 Once the compiler software is installed it would provide an License info to be saved into the PC. 
 
-After saving the License info one needs to send an email to ***stm8_Free at cosmic.fr*** to get the ***Free license file*** that would enable the **Cosmic** compiler to compiler up to **32Kb of STM8S Code**.
+After saving the License info one needs to send an email to ***stm8_Free at cosmic.fr*** to get the ***Free license file*** that would enable the **Cosmic** compiler for **STM8 Family of MCUs**.
 
   [1]: http://www.st.com/st-web-ui/static/active/en/resource/technical/document/datasheet/DM00024550.pdf
   [2]: http://www.st.com/st-web-ui/static/active/en/resource/technical/document/datasheet/CD00200092.pdf
