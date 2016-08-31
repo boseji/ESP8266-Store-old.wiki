@@ -22,6 +22,16 @@ In this document we would be using a *Windows 7* target machine with Internet co
 
 ![Initial Screen Without Settings][i1]
 
+## Download
+
+Somehow the download link is not in the same Wiki:
+
+[https://github.com/kamilfb/mqtt-spy/wiki/Downloads](https://github.com/kamilfb/mqtt-spy/wiki/Downloads)
+
+Here is the Detailed Wiki for __Usage Info__ and __Advanced topics__:
+
+[https://github.com/kamilfb/mqtt-spy/wiki](https://github.com/kamilfb/mqtt-spy/wiki)
+
 
 ## Configuration
 
@@ -72,7 +82,17 @@ Lets now look at the Steps to Create A connection to [*Eclipse Foundation's* __M
 ![Success Eclipse MQTT Connection][i10]
 
 
+## Secure connection to :lock: `iot.eclipse.org`
 
+The *Eclipse Foundation's* __MQTT server__ also provides a encrypted channel for MQTT. Though this is not completely secure but its helpful to test how a *TLS* connection would look like. There are other document consisting of connection with ___AWS-Iot Network___ which would deal a bit deeper into this.
+
+#### Just small Changes in Settings
+
+![Secure Settings][i11]
+
+#### Successful Secure Connection
+
+![Success Secure Eclipse MQTT Connection][i12]
 
 
    [l1]: https://github.com/eclipse/paho.mqtt-spy/wiki
@@ -88,4 +108,6 @@ Lets now look at the Steps to Create A connection to [*Eclipse Foundation's* __M
    [I8]: https://github.com/boseji/ESP8266-Store/raw/master/images/Wiki_images/Capture08.PNG   
    [I9]: https://github.com/boseji/ESP8266-Store/raw/master/images/Wiki_images/Capture09.PNG   
    [I10]: https://github.com/boseji/ESP8266-Store/raw/master/images/Wiki_images/Capture10.PNG   
+   [I11]: https://github.com/boseji/ESP8266-Store/raw/master/images/Wiki_images/Capture11.PNG   
+   [I12]: https://github.com/boseji/ESP8266-Store/raw/master/images/Wiki_images/Capture12.PNG   
 
